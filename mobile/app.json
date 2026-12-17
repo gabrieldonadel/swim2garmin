@@ -9,6 +9,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.gabrieldonadel.swim2garmin",
+      "useCocoaPods": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
@@ -34,7 +35,8 @@
           "image": "./assets/images/splash-logo.png",
           "imageWidth": 200
         }
-      ]
+      ],
+      "./plugins/withExpoModulesJsiXcode27Fix"
     ],
     "experiments": {
       "typedRoutes": true,
