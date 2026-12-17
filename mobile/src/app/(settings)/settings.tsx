@@ -1,4 +1,4 @@
-import { Linking, Pressable, StyleSheet, Switch, Text, View } from "react-native";
+import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 
 import { useAccounts } from "@/components/accounts-context";
 
@@ -46,7 +46,11 @@ export default function Settings() {
   const accounts = useAccounts();
 
   return (
-    <View style={styles.container}>
+    <ScrollView
+      style={styles.flex}
+      contentInsetAdjustmentBehavior="automatic"
+      contentContainerStyle={styles.content}
+    >
       <Text style={styles.sectionTitle}>Contas</Text>
       <AccountRow
         name="Garmin Connect"
@@ -102,14 +106,16 @@ export default function Settings() {
         </View>
         <Text style={styles.chevron}>→</Text>
       </Pressable>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  flex: {
     flex: 1,
     backgroundColor: "#fff",
+  },
+  content: {
     padding: 16,
     gap: 12,
   },

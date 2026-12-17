@@ -231,9 +231,10 @@ export default function Index() {
     >
       <ScrollView
         style={styles.flex}
+        contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={[
           styles.content,
-          { paddingBottom: insets.bottom + 16 },
+          Platform.OS === "android" && { paddingBottom: insets.bottom + 16 },
         ]}
         keyboardShouldPersistTaps="handled"
       >

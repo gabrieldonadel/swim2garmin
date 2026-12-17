@@ -101,7 +101,8 @@ const weekJs = (startDay: string, endDay: string) => `(function () {
 
 export const TrainingPeaksConnect = forwardRef<TrainingPeaksConnectHandle, Props>(
   ({ onStatus, onWeek }, ref) => {
-    const webview = useRef<WebView>(null);
+    // Workaround for react-native-webview@14.0.1 typing bug (P = undefined collapses props to never; fixed upstream in #3977)
+    const webview = useRef<WebView<unknown>>(null);
     const [visible, setVisible] = useState(false);
     const insets = useSafeAreaInsets();
 
@@ -156,7 +157,7 @@ export const TrainingPeaksConnect = forwardRef<TrainingPeaksConnectHandle, Props
             </Pressable>
           </View>
         )}
-        <WebView
+        <WebView<unknown>
           ref={webview}
           source={{ uri: TP_URL }}
           injectedJavaScript={PROBE_JS}
